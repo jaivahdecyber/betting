@@ -1,1 +1,4 @@
 project_id = "asoucwgahwhhbfkelptg"
+
+[functions.sync-sports-matches]
+verify_jwt = true
