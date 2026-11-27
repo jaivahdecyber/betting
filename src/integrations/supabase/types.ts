@@ -508,6 +508,63 @@ export type Database = {
         }
         Relationships: []
       }
+      sports_matches: {
+        Row: {
+          id: string
+          external_id: string
+          sport: string
+          league: string
+          home_team: string
+          away_team: string
+          starts_at: string
+          status: string
+          home_odds: number
+          draw_odds: number
+          away_odds: number
+          featured: boolean
+          published: boolean
+          source: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          external_id: string
+          sport?: string
+          league: string
+          home_team: string
+          away_team: string
+          starts_at: string
+          status?: string
+          home_odds?: number
+          draw_odds?: number
+          away_odds?: number
+          featured?: boolean
+          published?: boolean
+          source?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          external_id?: string
+          sport?: string
+          league?: string
+          home_team?: string
+          away_team?: string
+          starts_at?: string
+          status?: string
+          home_odds?: number
+          draw_odds?: number
+          away_odds?: number
+          featured?: boolean
+          published?: boolean
+          source?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       withdrawal_requests: {
         Row: {
           admin_note: string | null

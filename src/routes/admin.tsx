@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpFromLine, BarChart3, Bell, Clock, Cog, Gift, ListOrdered, PanelLeftClose, PanelLeftOpen, Phone, ScrollText, Settings2, Users, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowUpFromLine, BarChart3, Bell, Clock, Cog, Gift, KeyRound, ListOrdered, PanelLeftClose, PanelLeftOpen, Phone, ScrollText, Settings2, Trophy, Users, Wallet, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AdminActivity } from "@/components/admin/AdminActivity";
 import { AdminAuditLog } from "@/components/admin/AdminAuditLog";
@@ -13,6 +13,8 @@ import { AdminWithdrawals } from "@/components/admin/AdminWithdrawals";
 import { AdminPlayers } from "@/components/admin/AdminPlayers";
 import { AdminPromoCodes } from "@/components/admin/AdminPromoCodes";
 import { AdminSettings } from "@/components/admin/AdminSettings";
+import { AdminMatches } from "@/components/admin/AdminMatches";
+import { AdminProfile } from "@/components/admin/AdminProfile";
 import { useSession } from "@/hooks/use-session";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPhone } from "@/lib/phone";
@@ -33,7 +35,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-type TabId = "profit" | "deposits" | "withdrawals" | "payments" | "settings" | "odds" | "formula" | "bets" | "players" | "promo" | "activity" | "audit";
+type TabId = "profit" | "deposits" | "withdrawals" | "payments" | "settings" | "matches" | "odds" | "formula" | "bets" | "players" | "promo" | "activity" | "audit" | "profile";
 type TabDef = { id: TabId; label: string; icon: LucideIcon };
 const GROUPS: { label: string; tabs: TabDef[] }[] = [
   { label: "Finance", tabs: [
@@ -41,6 +43,10 @@ const GROUPS: { label: string; tabs: TabDef[] }[] = [
     { id: "deposits", label: "Deposits", icon: Wallet },
     { id: "withdrawals", label: "Withdrawals", icon: ArrowUpFromLine },
     { id: "payments", label: "Payments", icon: Phone },
+  ]},
+  { label: "Sportsbook", tabs: [
+    { id: "matches", label: "Matches & odds", icon: Trophy },
+    { id: "profile", label: "My profile", icon: KeyRound },
   ]},
   { label: "Game control", tabs: [
     { id: "settings", label: "Game settings", icon: Settings2 },
@@ -183,6 +189,8 @@ function Dashboard({ tab, setTab, phone }: { tab: TabId; setTab: (t: TabId) => v
           {tab === "withdrawals" && <AdminWithdrawals />}
           {tab === "payments" && <AdminPayments />}
           {tab === "settings" && <AdminSettings />}
+          {tab === "matches" && <AdminMatches />}
+          {tab === "profile" && <AdminProfile />}
           {tab === "odds" && <AdminOddsRules />}
           {tab === "formula" && <AdminFormula />}
           {tab === "players" && <AdminPlayers />}
